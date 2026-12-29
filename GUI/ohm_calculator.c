@@ -3,6 +3,8 @@
 #include <stdlib.h>
 #include "../Core/electronics.h"
 #include "ohm_calculator.h"
+#include <string.h>
+#include "../Database/database.h"
 
 static GtkWidget *entry[3], *result;   /* 0=V, 1=I, 2=R */
 
@@ -50,6 +52,14 @@ static void on_calculate(GtkButton *button, gpointer data)
         }
     }
     gtk_label_set_text(GTK_LABEL(result), msg);
+    if (strchr(msg, '=')) {
+        char input[200];
+        snprintf(input, sizeof input, "V=%s I=%s R=%s",
+            gtk_editable_get_text(GTK_EDITABLE(entry[0])),
+            gtk_editable_get_text(GTK_EDITABLE(entry[1])),
+            gtk_editable_get_text(GTK_EDITABLE(entry[2])));
+        db_add_history("歐姆定律", input, msg);
+    }
 }
 
 GtkWidget *create_ohm_page(void)
