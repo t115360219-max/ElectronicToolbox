@@ -35,7 +35,7 @@ static void on_convert(GtkButton *button, gpointer data)
     }
     gtk_label_set_text(GTK_LABEL(result), msg);
     snprintf(input, sizeof input, "%g %s", value, names[from]);
-    db_add_history("單位換算", input, msg);
+    db_insert_history("單位換算", input, msg);
 }
 
 GtkWidget *create_unit_page(void)
