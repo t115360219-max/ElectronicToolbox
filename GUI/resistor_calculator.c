@@ -44,7 +44,7 @@ static void on_calculate(GtkButton *button, gpointer data)
             len += snprintf(input + len, sizeof input - len, "%s ",
                 gtk_string_object_get_string(item));
         }
-        db_add_history("電阻色碼", input, msg);
+        db_insert_history("電阻色碼", input, msg);
     }
 }
 

@@ -58,7 +58,7 @@ static void on_calculate(GtkButton *button, gpointer data)
             gtk_editable_get_text(GTK_EDITABLE(entry[0])),
             gtk_editable_get_text(GTK_EDITABLE(entry[1])),
             gtk_editable_get_text(GTK_EDITABLE(entry[2])));
-        db_add_history("歐姆定律", input, msg);
+        db_insert_history("歐姆定律", input, msg);
     }
 }
 
